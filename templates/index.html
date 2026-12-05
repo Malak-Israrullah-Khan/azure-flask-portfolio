@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero" id="about">
+  <div class="container">
+    <p class="eyebrow">Hello, I'm</p>
+    <h1>{{ profile.name }}</h1>
+    <p class="role">{{ profile.title }}</p>
+    <p class="lead">{{ profile.summary }}</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn" href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+  <div class="container">
+    <h2>Technical Skills</h2>
+    <div class="grid skills">
+      {% for group, items in skills.items() %}
+      <div class="card">
+        <h3>{{ group }}</h3>
+        <ul class="tags">
+          {% for item in items %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section alt" id="experience">
+  <div class="container">
+    <h2>Professional Experience</h2>
+    {% for job in experience %}
+    <article class="card wide">
+      <div class="card-head">
+        <div>
+          <h3>{{ job.role }}</h3>
+          <p class="muted">{{ job.org }}</p>
+        </div>
+        <span class="pill">{{ job.period }}</span>
+      </div>
+      <p class="italic">{{ job.blurb }}</p>
+      <ul class="bullets">
+        {% for p in job.points %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects">
+  <div class="container">
+    <h2>AI Projects</h2>
+    {% for project in projects %}
+    <article class="card wide">
+      <div class="card-head">
+        <div>
+          <h3>{{ project.name }}</h3>
+          <p class="muted">{{ project.tagline }}</p>
+        </div>
+        <span class="pill">Personal Project</span>
+      </div>
+      <p>{{ project.description }}</p>
+      <ul class="bullets">
+        {% for p in project.points %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+      <ul class="tags">
+        {% for t in project.tech %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Education & Achievements -->
+<section class="section alt" id="education">
+  <div class="container two-col">
+    <div>
+      <h2>Education</h2>
+      {% for e in education %}
+      <div class="card">
+        <h3>{{ e.school }}</h3>
+        <p class="muted">{{ e.degree }}</p>
+        <span class="pill">{{ e.score }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div>
+      <h2>Training &amp; Achievements</h2>
+      {% for a in achievements %}
+      <div class="card">
+        <h3>{{ a.title }}</h3>
+        <p class="muted">{{ a.period }}</p>
+        <p>{{ a.detail }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="container center">
+    <h2>Get in Touch</h2>
+    <p class="lead">Open to AI engineering roles, research collaborations and internships.</p>
+    <div class="actions center">
+      <a class="btn primary" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <a class="btn" href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

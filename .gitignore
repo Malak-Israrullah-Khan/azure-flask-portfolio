@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Secrets — never commit credentials
+.env
+*.publishsettings
+azure-credentials.json
+
+# OS / editor
+.DS_Store
+.vscode/
