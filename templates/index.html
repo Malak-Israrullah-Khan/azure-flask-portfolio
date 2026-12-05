@@ -67,7 +67,7 @@
           <h3>{{ project.name }}</h3>
           <p class="muted">{{ project.tagline }}</p>
         </div>
-        <span class="pill">Personal Project</span>
+        <span class="pill">{{ project.pill or "Personal Project" }}</span>
       </div>
       <p>{{ project.description }}</p>
       <ul class="bullets">

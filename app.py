@@ -48,33 +48,34 @@ EXPERIENCE = [
             "news and interview video — speech, speakers, faces, sentiment, topics and summaries."
         ),
         "points": [
-            "Pipeline that transcribes code-switched English–Urdu speech with faster-whisper "
-            "(Whisper large-v3-turbo), filtering hallucinated segments.",
-            "Per-window NLP layer: XLM-RoBERTa sentiment, BERTopic topics, embedding-based "
-            "chapter segmentation and local-LLM summaries (Ollama) that cite source lines.",
-            "Calibrated sentiment against hand-labelled windows — agreement with human labels "
-            "rose from 5/19 to 16/19.",
-            "Fully offline: FastAPI, PostgreSQL + pgvector, resumable background stages and a "
-            "pytest suite in GitHub Actions CI.",
+            "Working with the engineering team on speech, NLP and summarisation stages of the "
+            "platform (see Projects below).",
+            "Building with LLMs, Transformers, FastAPI and PostgreSQL in a tested, CI-backed codebase.",
         ],
     }
 ]
 
 PROJECTS = [
     {
-        "name": "Sehat Assistant",
-        "tagline": "Urdu Voice AI Receptionist for Clinics",
+        "name": "English–Urdu Video Intelligence Platform",
+        "tagline": "Offline analysis of long-form news and interview video",
+        "pill": "Team Project · NCAI",
         "description": (
-            "A voice agent that lets patients book, cancel or reschedule appointments and ask "
-            "about doctors, fees and lab tests by speaking Urdu."
+            "An offline platform that analyses long-form English and Urdu news and interview "
+            "video, covering speech, speakers, faces, sentiment, topics and summaries."
         ),
         "points": [
-            "Real-time voice loop over WebSockets: Whisper STT → LLM agent (Groq) → Azure neural Urdu TTS.",
-            "LLM tool calling across six functions with explicit patient confirmation before any change.",
-            "Multilingual RAG on ChromaDB so Urdu questions retrieve accurate clinic data.",
-            "Rule-based safety layer escalating medical/emergency messages to a staff dashboard.",
+            "Transcribes code-switched English–Urdu speech with faster-whisper (Whisper large-v3-turbo), "
+            "restricting language identification to English/Urdu and filtering hallucinated segments.",
+            "Per-window NLP layer: XLM-RoBERTa sentiment, BERTopic topics, embedding-based chapter "
+            "segmentation and local-LLM summaries (Ollama) that cite their source transcript lines.",
+            "Sentiment calibrated against blind, hand-labelled English and Urdu windows — agreement with "
+            "human labels rose from 5/19 to 16/19.",
+            "Fully offline: FastAPI backend, PostgreSQL + pgvector, resumable background stages, automatic "
+            "CPU/GPU selection and a pytest suite in GitHub Actions CI.",
         ],
-        "tech": ["Python", "FastAPI", "WebSockets", "Whisper", "Azure AI Speech", "ChromaDB", "Streamlit"],
+        "tech": ["Python", "faster-whisper", "Transformers", "BERTopic", "Ollama", "InsightFace",
+                 "pyannote.audio", "FastAPI", "PostgreSQL", "pgvector", "pytest"],
     }
 ]
 
