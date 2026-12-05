@@ -41,7 +41,12 @@ a { color: var(--accent); text-decoration: none; }
 
 /* Hero */
 .hero { padding: 96px 0 80px; background: radial-gradient(circle at 20% 0%, #1e3a5f 0%, transparent 55%); }
-.eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 0.05em; }
+.badge {
+  display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600; color: #4ade80;
+  background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.35);
+}
+.eyebrow {color: var(--accent); font-weight: 600; letter-spacing: 0.05em; }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 6px 0 10px; }
 .role {
   font-size: 1.2rem; font-weight: 600;
